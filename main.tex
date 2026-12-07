@@ -1,0 +1,244 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Electric correlators of the dimer model]{Imaginary multiplicative chaos from Dub\'edat's electric correlators in the square-grid dimer model}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We assume Dub\'edat's asymptotics for the correlations of the electric field of the square-grid dimer model at separated points, in the complex form stated in his Theorem~24; his proof controls only their modulus. Under this assumption, for the uniform zero-slope dimer model and $0<|s|<1/2$, the field $\delta^{-s^2}e^{2\pi i s h}$ of the height function $h$ at mesh $\delta$ converges in law as a random distribution to whole-plane imaginary Gaussian multiplicative chaos with parameter $\sqrt2|s|$, with an independent uniform phase and also with the height pinned at a fixed face. Under the same assumption this identifies, for these charges, the scaling limit of the observable $e^{2\pi i s h}$ in Kenyon's question on the height modulo an integer. The new ingredient is a bound, uniform in the mesh, on the contribution of colliding points; this bound, tightness and the value $2^{-s^2/2}G(1+s)G(1-s)$ of the normalizing constant, with $G$ the Barnes function, do not use the assumption.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Consider the uniform dimer model on $\Z^2$ in its full-plane translation-invariant Gibbs measure of zero slope~\cite{Ken97}. Its height function $h$ lives on the faces and is defined up to an additive constant; we use Thurston's normalization, in which the reference flow is $1/4$ on every edge, so that the height at a fixed face is deterministic modulo one once a base face is fixed. Kenyon showed that the height function of domino tilings of planar domains converges to the Gaussian free field~\cite{Ken01} and asked what the scaling limit of $h$ modulo an integer, through the electric observables $e^{2\pi i s h}$, should be~\cite[Section~12, Open problem~1]{Ken09}, where Pinson's work on rotational invariance~\cite{Pin04} is cited for partial results. Dub\'edat treated the correlation side of this question; his Theorem~24 in~\cite{Dub15} states that for $|s|<1/2$ and distinct points $x_1,\dots,x_m$ with charges $\epsilon_1 s,\dots,\epsilon_m s$, $\epsilon_i=\pm1$, $\sum\epsilon_i=0$,
+\begin{equation}\label{eq:dub}
+ \E\prod_{i=1}^m e^{2\pi i\epsilon_i s h(z_i)}=\big(e^{c_s}\delta^{s^2}\big)^m\prod_{i<j}|x_i-x_j|^{2s^2\epsilon_i\epsilon_j}\,(1+o(1))
+\end{equation}
+as $\delta\to0$, uniformly over $x=(x_1,\dots,x_m)$ in compact subsets of $\{x_i\ne x_j\text{ for }i\ne j\}$ and over faces $z_i$ with $|\delta z_i-x_i|\le\delta$, where $c_s$ is the constant of the two-point modulus asymptotic~\cite[Proposition~23]{Dub15} in our units (for $m=2$,~\eqref{eq:dub} forces this value; see the next paragraph and Proposition~\ref{prop:const}). This is the statement of~\cite[Theorem~24]{Dub15}, made there for any singularities at pairwise distances of order $R\to\infty$. After scaling by $\delta=1/R$ it is the uniform form above, since a sequence of configurations in a compact subset of $\{x_i\ne x_j\}$, with faces $z_i$ as above, along which the ratio of the two sides stayed away from $1$ would have pairwise distances of order $1/\delta$. Dub\'edat also notes that his error terms are uniform in the root face and in the rhombus tiling as long as its angles stay away from $0$ and $\pi$. Its proof in~\cite{Dub15} computes the logarithm of the modulus of the left side and leaves the phase to a remark, so~\eqref{eq:dub} is an assumption of Theorems~\ref{thm:main} and~\ref{thm:anchored}; the two-point modulus asymptotic is~\cite[Proposition~23]{Dub15}.
+
+Dub\'edat works with the Temperleyan graph built from a rhombus tiling. For the unit square tiling it is the square grid rotated by $45^\circ$ with edge length $\sqrt2/2$, and the dimer model on it is the model considered here. His reference form is the rhombus angle divided by $2\pi$, that is $1/4$, so his height is Thurston's height up to an overall sign, which only exchanges $s$ and $-s$. Distances in his units are $1/\sqrt2$ times ours, so his constant $c(\Lambda,s)$ satisfies $e^{2c_s}=2^{s^2}e^{2c(\Lambda,s)}$. His Theorem~24 assumes that the charges come in pairs of opposite sign, which for charges $\pm s$ is neutrality. In this paper~\eqref{eq:dub} is used only to identify the limits of the moments in Section~\ref{sec:law}; every other step uses only moduli. The right side is the correlation function of imaginary Gaussian multiplicative chaos, whose general theory was developed by Junnila, Saksman and Webb~\cite[Theorems~1.1--1.3]{JSW20}. The closest precedent for the method is their proof that the XOR-Ising spin field converges to the real part of imaginary chaos~\cite[Theorem~1.5]{JSW20}; that is a different model, and its parameter $\beta=1/\sqrt2$ corresponds to the endpoint charge $|s|=1/2$ excluded here. What~\eqref{eq:dub} does not give is convergence of the field: the moments of a smeared field are integrals of correlations over all configurations, including those in which points collide at the lattice scale, where~\eqref{eq:dub} says nothing. We control those configurations.
+
+Write $a=s^2$, use unit spacing between face centres, and for $\delta>0$ put
+\[
+ V_\delta(x)=e^{-c_s}\delta^{-a}\,U\,e^{2\pi i s h(z)}\qquad\text{for $x$ in the face $\delta z$,}
+\]
+where $U$ is an independent uniform point of the unit circle. Multiplying by $U$ removes the dependence on the additive constant of $h$. Let $\mathcal M_\beta$ denote whole-plane imaginary Gaussian multiplicative chaos with parameter $\beta$ multiplied by an independent uniform phase (Section~\ref{sec:target}).
+
+\begin{theorem}\label{thm:main}
+Let $0<|s|<1/2$ and assume~\eqref{eq:dub}. As $\delta\to0$, $V_\delta$ converges in law to $\mathcal M_{\sqrt2|s|}$ in $H^{-u}_{\mathrm{loc}}(\R^2)$ for every $u>s^2$.
+\end{theorem}
+
+\begin{theorem}\label{thm:anchored}
+Let $0<|s|<1/2$ and assume~\eqref{eq:dub}. Fix $h$ to equal zero at a chosen face, or any deterministic constant there, and put $U=1$. Then $V_\delta$ converges in law to $\mathcal M_{\sqrt2|s|}$, including its independent uniform phase, in $H^{-u}_{\mathrm{loc}}(\R^2)$ for every $u>s^2$.
+\end{theorem}
+
+\begin{proposition}\label{prop:const}
+Let $c_s$ be the constant of the two-point modulus asymptotic~\cite[Proposition~23]{Dub15}, with unit face-centre spacing. On the square grid, $e^{c_s}=2^{-s^2/2}G(1+s)G(1-s)$ for $|s|<1/2$, where $G$ is the Barnes $G$-function.
+\end{proposition}
+
+The proof of Theorem~\ref{thm:main} has three steps. Section~\ref{sec:squares} proves a bound for products of averages of $e^{\pm2\pi i s h}$ over separated lattice squares, uniform in their sizes and positions, using Dub\'edat's one-staircase estimate and a Hilbert--Schmidt bound for the interaction between staircases. Section~\ref{sec:partition} partitions all close tuples into products of such squares by a dyadic stopping rule, so that the bound sums to a vanishing collision contribution. Section~\ref{sec:law} passes from moments to the law. Theorem~\ref{thm:anchored} is proved in Section~\ref{sec:anchor} by averaging over translations of the anchor, and Proposition~\ref{prop:const}, which does not use~\eqref{eq:dub}, in Section~\ref{sec:const} from the Fisher--Hartwig asymptotics~\cite{Ehr01,DIK11}.
+
+\section{Two inputs}\label{sec:inputs}
+
+\emph{Staircases.} Use Kasteleyn weights $1$ on horizontal and $i$ on vertical edges. Follow the staircase from a face $z$ to $z+(\ell,\ell)$ stepping east and then north. Each two-step unit crosses the south and east edges of a common corner, and all these corners have the same colour; the height difference is $h(z+(\ell,\ell))-h(z)=\pm(N_\ell-\ell/2)$, where $N_\ell$ counts the corners matched along one of their two crossed edges and the sign depends on the parity of $z$. For black corners the indicators form a determinantal process on the diagonal with Hermitian projection kernel $P(j,k)=\frac1{2\pi}\int_0^\pi e^{i(j-k)\theta}\,d\theta$ (white corners give the transpose); this follows from Kenyon's inverse Kasteleyn matrix~\cite{Ken97} by averaging the symbol $(1+i/z)+(i+1/z)/w$ over the $w$-circle. Kenyon's formula for local statistics is multilinear in the edges, so the event that a corner is matched along one of its two crossed edges contributes the sum of the two corresponding rows of the edge matrix for a black corner, and of the two columns for a white corner. Hence, with $P_\ell$ the compression of $P$ to $\ell$ consecutive sites,
+\begin{equation}\label{eq:gen}
+ \E e^{i\theta N_\ell}=\det\big(I+(e^{i\theta}-1)P_\ell\big).
+\end{equation}
+The eigenvalues $p$ of $P_\ell$ lie in $[0,1]$ and $|1-p+pe^{i\theta}|^2=1-4p(1-p)\sin^2(\theta/2)$, so $|\E e^{i\theta N_\ell}|\le\exp(-2\sin^2(\theta/2)\operatorname{Var}N_\ell)$. Since $P$ is a projection with $|P(0,r)|^2=1/(\pi^2r^2)$ for odd $r$ and $0$ for even $r\ne0$,
+\begin{equation}\label{eq:var}
+ \operatorname{Var}N_\ell=2\sum_{r\ge1}\min(r,\ell)|P(0,r)|^2=\pi^{-2}\log(1+\ell)+O(1),\qquad |\E e^{i\theta N_\ell}|\le C_\theta(1+\ell)^{-2\sin^2(\theta/2)/\pi^2}
+\end{equation}
+for every real $\theta$.
+For several staircases the same expansion over edges gives the joint generating function $\det(I+DM)$, where $D$ is diagonal with entries $e^{i\theta_j}-1$ on the sites of the $j$th staircase and $M$ has diagonal blocks $P_{\ell_j}$ (or their transposes) and off-diagonal entries that are sums of at most four weighted inverse Kasteleyn entries between the two staircases. Since the full-plane inverse Kasteleyn matrix decays like the inverse of the distance~\cite{Ken97}, an off-diagonal entry between staircases at distance $D$ is $O(1/D)$.
+
+\emph{Two points.} By~\cite[Proposition~23]{Dub15}, for $0<s<1/2$, $|\E e^{2\pi i s(h(z)-h(w))}|=e^{2c_s}|z-w|^{-2a}(1+o(1))$ as $|z-w|\to\infty$; complex conjugation gives the same for $-s$. Since the left side is at most one, there is $C_s$ such that for all faces $z,w$,
+\begin{equation}\label{eq:prop23}
+ \big|\E e^{2\pi i s(h(z)-h(w))}\big|\le C_s(1+|z-w|)^{-2a}.
+\end{equation}
+For the two ends of a diagonal staircase of length $\ell$, $|z-w|=\sqrt2\ell$. Along diagonals,~\eqref{eq:prop23} also follows from~\eqref{eq:gen} and the Fisher--Hartwig asymptotics recalled in Section~\ref{sec:const}, and this is the only case used in Lemma~\ref{lem:squares}.
+
+\section{Averages over separated squares}\label{sec:squares}
+
+Write $Z(z)=e^{2\pi i s h(z)}$.
+
+\begin{lemma}\label{lem:squares}
+Fix $m\ge1$ and $c>0$. Let $B_1,\dots,B_m$ be squares of $\ell_j\times\ell_j$ faces such that any two squares with $\ell_i,\ell_j\ge2$ are at distance at least $c\max(\ell_i,\ell_j)$ and at least $4$; squares with $\ell_j=1$ may coincide. For signs $\epsilon_j$ and functions $f_j$ with $|f_j|\le1$ put $A_j=\ell_j^{-2}\sum_{z\in B_j}f_j(z)Z(z)^{\epsilon_j}$. Then
+\begin{equation}\label{eq:squares}
+ \Big|\E\prod_{j=1}^mA_j\Big|\le C_{m,s,c}\prod_{j=1}^m\ell_j^{-a}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Cauchy--Schwarz, $|\E\prod A_j|^2\le\E\prod|A_j|^2$, and factors with $\ell_j=1$ have modulus at most one and can be dropped. For the others, split $B_j$ into its diagonal rows; if a row has $n$ faces, $A_j$ is the convex combination of the row averages with weights $n/\ell_j^2$, so by convexity $|A_j|^2$ is at most the same combination of squared row averages. Expanding, $\E\prod|A_j|^2$ is bounded by a convex combination, over choices of one row $r_j$ in each square, of
+\[
+ \prod_j n_j^{-2}\sum_{z_j,w_j\in r_j}\Big|\E\prod_jZ(z_j)^{\epsilon_j}\overline{Z(w_j)^{\epsilon_j}}\Big|.
+\]
+For a fixed choice of the pairs, the phase is $e^{i\sum_j\theta_jN^{(j)}}$ up to a deterministic factor of modulus one, where $N^{(j)}$ is the count on the staircase of length $\ell'_j$ joining $w_j$ to $z_j$ and $\theta_j=\pm2\pi s$. If $z_j-w_j=(k,k)$ with $k<0$, exchange the roles of $z_j$ and $w_j$, which conjugates the phase; since the squares are at distance at least $4$, corners of different staircases are distinct, as the joint formula requires. The joint generating function is $\det(A+E)$ with $A$ block diagonal with blocks $I+(e^{i\theta_j}-1)P_{\ell'_j}$ (or transposes) and $E$ with vanishing diagonal blocks. Each block of $A$ is normal with eigenvalues $1-p+pe^{i\theta_j}$, $p\in[0,1]$, of modulus at least $|\cos\pi s|$, so $\|A^{-1}\|\le1/|\cos\pi s|$. The entries of $E$ between staircases $i\ne j$ are $O_c(1/\max(\ell_i,\ell_j))$, so
+\[
+ \|E\|_{HS}^2\le C\sum_{i\ne j}\frac{\ell'_i\ell'_j}{\max(\ell_i,\ell_j)^2}\le C_m .
+\]
+Put $B=A^{-1}E$. Its trace vanishes and $\|B\|_{HS}\le C_m'$. Since $\log\det(I+X)\le\operatorname{tr}X$ for Hermitian $X$ with $I+X\ge0$, applied to $X=B+B^*+B^*B$, we get $|\det(I+B)|\le e^{\|B\|_{HS}^2/2}$. Hence $|\det(A+E)|\le C\prod_j|\det(\text{block }j)|\le C\prod_jC_s(1+\ell'_j)^{-2a}$ by~\eqref{eq:gen} and~\eqref{eq:prop23}. The mean of $(1+|z-w|)^{-2a}$ over independent uniform $z,w$ in a row of $n$ faces is $O(n^{-2a})$, since $2a<1$. A square has at most $2\ell_j$ rows, so the convex combination over rows is at most $\sum_r(n_r/\ell_j^2)Cn_r^{-2a}\le C\ell_j^{-2a}$. Taking square roots gives~\eqref{eq:squares}.
+\end{proof}
+
+\section{Close tuples}\label{sec:partition}
+
+Fix test functions supported in a bounded set. Enclose the supports, at mesh $\delta$, in a lattice square whose side is a power of two between $c_0/\delta$ and $C_0/\delta$, with its dyadic hierarchy continued down to single faces. For a labelled $m$-tuple of faces, follow the dyadic cells of its coordinates down the levels, and stop a coordinate at the first level at which its cell has max-norm index distance at least $5$ from the cells of all other coordinates at that level; coordinates never stopped are stopped at side one. A coordinate stopped at some level is separated from every other coordinate at all finer levels, so it does not affect later decisions. This partitions the set of $m$-tuples into products of terminal squares, on each of which all stopping decisions are constant. Terminal squares of side at least two satisfy the hypotheses of Lemma~\ref{lem:squares} with $c=4$: at the stopping level of the larger of two such squares, index distance at least $5$ leaves a gap of at least four cells of its side to the cell containing the other square (and a coordinate stopped at a coarser level stays at index distance at least $9$ from all others at every finer level). If a coordinate stops below the root, at the previous level some other coordinate was within index distance $4$; hence its terminal side in physical units, $b_i=\delta\ell_i$, satisfies $b_i\ge\delta$ and $b_i\ge d_i/(10\sqrt2)$, where $d_i=\min(1,\min_{j\ne i}|x_i-x_j|)$ for any continuum points $x_i$ in the corresponding faces.
+
+By Lemma~\ref{lem:squares}, on a terminal product the absolute contribution to the normalized $m$-fold sum $\delta^{2m}\sum$ of $\prod_iV_\delta(\delta z_i)^{\epsilon_i}$ against bounded weights is at most
+\begin{equation}\label{eq:terminal}
+ C_m\prod_ib_i^2\prod_ib_i^{-a}.
+\end{equation}
+Call a terminal product bad if some $b_i<\kappa$; then every tuple in it has two points within $C\kappa$. Choose $r>1$ with $ra<1$. On a bounded region $\int\prod_id_i^{-ra}\,dx<\infty$: bound each factor by $1+\sum_{j\ne i}|x_i-x_j|^{-ra}$ and expand; in each term every vertex has at most one outgoing edge, leaves can be integrated against the integrable kernel, and on each cycle of length $k\ge2$ the integral of the product of kernels is at most the $k$th power of the Hilbert--Schmidt norm of $|x-y|^{-ra}$ on the region, which is finite since $ra<1$. Since the set of configurations with a pair within $C\kappa$ has volume $O_m(\kappa^2)$, H\"older's inequality shows that the sum of~\eqref{eq:terminal} over bad products is $O_m(\kappa^{2(1-1/r)})$, uniformly in $\delta<\kappa$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:law}
+
+\subsection{The target}\label{sec:target}
+Fix a disk of radius $L$ and a real Gaussian field $\Phi_L$ on it with covariance $\log(L/|x-y|)$; this kernel is positive definite as the sum of the Dirichlet Green function of the disk and the covariance $-\log|1-x\bar y/L^2|$ of a harmonic field. For $\beta=\sqrt{2a}$, let $\mu_L=L^{-a}{:}e^{i\beta\Phi_L}{:}$ be the imaginary chaos of~\cite{JSW20}, multiplied by an independent uniform phase. Its neutral moments are
+\[
+ \E\prod_{i=1}^{2p}\mu_L(f_i)^{\epsilon_i}=\int\prod_if_i(x_i)\,K(x)\,dx,\qquad K(x)=\prod_{i<j}|x_i-x_j|^{2a\epsilon_i\epsilon_j},
+\]
+for $p$ signs of each kind, and the unbalanced moments vanish. Enlarging $L$ adds an independent constant to the field on the smaller disk; the Wick normalization and the factor $L^{-a}$ cancel its amplitude and the uniform phase absorbs its phase, so the laws are consistent and define $\mathcal M_\beta$ on the plane. By the Cauchy determinant identity, writing $x_1,\dots,x_p$ for the points of charge $+$ and $y_1,\dots,y_p$ for those of charge $-$,
+\[
+ K=\big|\det[(x_i-y_j)^{-1}]\big|^{2a}\le\sum_{\sigma\in S_p}\prod_i|x_i-y_{\sigma(i)}|^{-2a},
+\]
+which is locally integrable since $2a<1$, and gives $\E|\mathcal M_\beta(f)|^{2p}\le p!\,C_f^p$ for bounded compactly supported $f$. This growth gives moment determinacy for the real projections of finite families of smeared values.
+
+\subsection{Moments}
+Fix test functions and a neutral choice of signs. On good terminal products the rescaled points are at mutual distance at least $4\kappa$, and~\eqref{eq:dub}, in its uniform form, holds there; the factors $e^{c_s}\delta^a$ cancel the normalization. The good set $G_\delta$, a union of terminal products, depends on $\delta$, but Riemann sums of $fK$ over it differ from $\int_{G_\delta}fK$ by $o(1)$, since $K$ is uniformly continuous on bounded configurations with all pairwise distances at least $4\kappa$. For every $\delta$ the complement of $G_\delta$ lies in the set of configurations with a pair within $C\kappa$, over which $\int|fK|$ tends to zero with $\kappa$ by the integrability of $K$, and the lattice contribution of bad products is $O(\kappa^{2(1-1/r)})$ by Section~\ref{sec:partition}. Letting $\delta\to0$ and then $\kappa\to0$, every neutral mixed moment of the smeared fields $V_\delta(f)$ converges to the corresponding moment of $\mathcal M_\beta$. Unbalanced moments vanish at every mesh because of $U$. The same estimates bound every fixed absolute moment uniformly in $\delta$, which gives uniform integrability of the lower moments.
+
+\subsection{Tightness and conclusion}
+By~\eqref{eq:prop23}, $|\E V_\delta(x)\overline{V_\delta(y)}|\le C(|x-y|+\delta)^{-2a}$, so tightness does not use~\eqref{eq:dub}. Take $a<t<\min(u,1)$ and a smooth cutoff $\chi$. The kernel of $(I-\Delta)^{-t}$ in the plane is bounded by $C_t|x-y|^{2t-2}$ near the diagonal, and its product with $|x-y|^{-2a}$ is locally integrable, so $\E\|\chi V_\delta\|_{H^{-t}}^2$ is bounded uniformly in $\delta$. Rellich's theorem gives tightness of $\chi V_\delta$ in $H^{-u}$, and an exhaustion by cutoffs gives tightness in $H^{-u}_{\mathrm{loc}}$. Every subsequential limit has the moments of $\mathcal M_\beta$ on a countable determining family of tests, by uniform integrability, and moment determinacy identifies it. \qed
+
+\section{Proof of Theorem~\ref{thm:anchored}}\label{sec:anchor}
+
+Let $W_\delta$ be the normalized field with $h$ fixed to zero at a face $z_0$ and $U=1$. Neutral moments are unchanged, since they involve only height differences, and the estimates above bound $\E|P_\delta|^2$ uniformly for every product $P_\delta$ of $p$ smeared factors and $q$ conjugate factors, since $|P_\delta|^2$ is neutral. It remains to show $\E P_\delta\to0$ when $k=p-q\ne0$; then tightness, uniform integrability and determinacy apply as before.
+
+Translations by the sublattice $\Lambda=(2\Z)^2$ preserve the bipartite structure, the residues of the reference flow and the law of height differences. Moving the anchor by $t\in\Lambda$ multiplies $P_\delta$ by $e^{-2\pi iks[h(z_0+t)-h(z_0)]}$, and is equivalent to translating the tests by $-\delta t$.
+
+If $ks\notin\Z$, average over the diagonal translations $t=(2j,2j)\in\Lambda$ with $|\delta t|\le\eta$. Translating the tests by at most $\eta$ changes $\E P_\delta$ by $O(\eta)$ uniformly in $\delta$, by smoothness of the tests and the uniform moment bounds. The averaged phase $\frac1J\sum_te^{-2\pi iks[h(z_0+t)-h(z_0)]}$, over its $J$ translations (a number of order $\eta/\delta$), has second moment at most the average over pairs $t,t'$ of $|\E e^{2\pi iks[h(z_0+t)-h(z_0+t')]}|$; the height difference between two faces on a common diagonal is $\pm(N_\ell-\ell/2)$, so by~\eqref{eq:var} with $\theta=2\pi ks\notin2\pi\Z$ each term is at most $C(1+|t-t'|)^{-\gamma}$ with $\gamma=2\sin^2(\pi ks)/\pi^2>0$, and the average tends to zero as $\delta\to0$ for fixed $\eta$. By Cauchy--Schwarz and the uniform bound on $\E|P_\delta|^2$, $\limsup|\E P_\delta|\le C\eta$ for every $\eta>0$.
+
+If $ks\in\Z$, which forces $|k|\ge3$ since $0<|s|<1/2$, then $h(z_0+t)-h(z_0)\in\Z$ for $t\in\Lambda$, because an even number of consecutive steps in a coordinate direction has cancelling reference-flow contributions; so $\E P_\delta$ is invariant under translating all tests by $\delta t$, $t\in\Lambda$. Average $P_\delta$ over $M$ translates along a line, spaced by a fixed distance larger than twice the diameter of the supports (rounded to $\delta\Lambda$, at a cost $o(1)$). Then $|\E P_\delta|^2$ is at most the second moment of the average. Every cross term is the expectation of a neutral product, so converges by Section~\ref{sec:law}; for two clusters at distance $D$ the limit carries the factor $D^{-2ak^2}$ from the cross-cluster interaction, times an integral of the within-cluster kernels that is finite: place a conjugate copy of one cluster at a large fixed distance $D_0$; on the domain the cross-cluster factor is at least $c'D_0^{-2ak^2}$, so the integral of the product of the within-cluster kernels is at most $CD_0^{2ak^2}$ times the integral of a neutral kernel, which is finite. Hence the limit of the second moment of the average is $O(1/M)$ plus a Ces\`aro mean of $(1+|i-j|)^{-2ak^2}$, which tends to zero as $M\to\infty$. So $\E P_\delta\to0$. \qed
+
+\section{The constant}\label{sec:const}
+
+\begin{proof}[Proof of Proposition~\ref{prop:const}]
+By Section~\ref{sec:inputs}, the height difference along the diagonal from $z$ to $z+(\ell,\ell)$ is $\pm(N_\ell-\ell/2)$, where $N_\ell$ is the number of particles of the sine process with Fermi momentum $\pi/2$ in $\ell$ consecutive sites. By~\eqref{eq:gen} this is a Toeplitz determinant with two jump singularities, and the Fisher--Hartwig asymptotics of Ehrhardt and of Deift, Its and Krasovsky~\cite{Ehr01}, \cite[Theorem~1.1]{DIK11} (see also~\cite{Bas79}, where pure jumps with $|\beta|<1/2$ were first treated, and~\cite[Appendix~B, (B.10)]{AIQ11} for this form) give $\E e^{2\pi i s(N_\ell-\ell/2)}\sim[G(1+s)G(1-s)]^2(2\ell)^{-2s^2}$. The faces are at Euclidean distance $\sqrt2\ell$, and~\cite[Proposition~23]{Dub15} gives the modulus $e^{2c_s}(\sqrt2\ell)^{-2s^2}$ for the same two-point function, so $e^{2c_s}=2^{-s^2}[G(1+s)G(1-s)]^2$.
+\end{proof}
+
+\begin{remark}
+A Toeplitz recursion up to $\ell=1024$, checked against direct determinants at $\ell=8$ and $\ell=11$, gives $\E e^{2\pi is(N_\ell-\ell/2)}(\sqrt2\ell)^{2s^2}=0.962138733$ at $s=0.1$ and $0.782477355$ at $s=1/4$, against the values $0.962138674$ and $0.782433723$ of $2^{-s^2}[G(1+s)G(1-s)]^2$. The relative error decreases like $\ell^{-2(1-2s)}$, the order of the next Fisher--Hartwig term, which carries the sign $(-1)^\ell$; Richardson extrapolation from the even lengths $\ell=512$ and $\ell=1024$ with this exponent gives $0.962138674$ and $0.782433747$.
+\end{remark}
+
+\begin{remark}
+Two cases are not treated here. At the endpoint $|s|=1/2$ the generating determinant can vanish and~\eqref{eq:dub} is not available in this form. For $s=r+n$ with $n\in\Z$ and $0<|r|<1/2$, $e^{2\pi ish}=e^{2\pi irh}g$ with $g=e^{2\pi inh}$ a deterministic function of the face modulo $2$ for the anchored height; demodulating by $\bar g$ reduces to charge $r$.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The program for the remark in Section~\ref{sec:const} and its output are in the repository
+\url{https://github.com/yspennstate/dimer-electric-correlators-imaginary-chaos}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems, the proposition and the program of Section~\ref{sec:const} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The separated-point asymptotics assumed here are stated by Dub\'edat~\cite[Theorem~24]{Dub15}, and the two-point modulus asymptotic is proved there~\cite[Proposition~23]{Dub15}; the construction of imaginary chaos to Junnila, Saksman and Webb~\cite{JSW20}, the Fisher--Hartwig asymptotics to Basor~\cite{Bas79}, Ehrhardt~\cite{Ehr01} and Deift, Its and Krasovsky~\cite{DIK11}, and the question to Kenyon~\cite{Ken09}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AIQ11}
+A.~G.~Abanov, D.~A.~Ivanov and Y.~Qian,
+\emph{Quantum fluctuations of one-dimensional free fermions and Fisher--Hartwig formula for Toeplitz determinants},
+J.\ Phys.\ A \textbf{44} (2011), 485001. \url{https://doi.org/10.1088/1751-8113/44/48/485001}
+
+\bibitem{Bas79}
+E.~L.~Basor,
+\emph{A localization theorem for Toeplitz determinants},
+Indiana Univ.\ Math.\ J.\ \textbf{28} (1979), 975--983. \url{https://doi.org/10.1512/iumj.1979.28.28070}
+
+\bibitem{DIK11}
+P.~Deift, A.~Its and I.~Krasovsky,
+\emph{Asymptotics of Toeplitz, Hankel, and Toeplitz+Hankel determinants with Fisher--Hartwig singularities},
+Ann.\ of Math.\ (2) \textbf{174} (2011), 1243--1299. \url{https://doi.org/10.4007/annals.2011.174.2.12}
+
+\bibitem{Dub15}
+J.~Dub\'edat,
+\emph{Dimers and families of Cauchy--Riemann operators I},
+J.\ Amer.\ Math.\ Soc.\ \textbf{28} (2015), 1063--1167. \url{https://doi.org/10.1090/jams/824}; arXiv:1110.2808 (numbering of results as in version~2).
+
+\bibitem{Ehr01}
+T.~Ehrhardt,
+\emph{A status report on the asymptotic behavior of Toeplitz determinants with Fisher--Hartwig singularities},
+in: Recent Advances in Operator Theory, Oper.\ Theory Adv.\ Appl.\ \textbf{124}, Birkh\"auser, Basel, 2001, 217--241. \url{https://doi.org/10.1007/978-3-0348-8323-8_11}
+
+\bibitem{JSW20}
+J.~Junnila, E.~Saksman and C.~Webb,
+\emph{Imaginary multiplicative chaos: moments, regularity and connections to the Ising model},
+Ann.\ Appl.\ Probab.\ \textbf{30} (2020), 2099--2164. \url{https://doi.org/10.1214/19-AAP1553}
+
+\bibitem{Ken97}
+R.~Kenyon,
+\emph{Local statistics of lattice dimers},
+Ann.\ Inst.\ H.\ Poincar\'e Probab.\ Statist.\ \textbf{33} (1997), 591--618. \url{https://doi.org/10.1016/S0246-0203(97)80106-9}
+
+\bibitem{Ken01}
+R.~Kenyon,
+\emph{Dominos and the Gaussian free field},
+Ann.\ Probab.\ \textbf{29} (2001), 1128--1137. \url{https://doi.org/10.1214/aop/1015345599}
+
+\bibitem{Ken09}
+R.~Kenyon,
+\emph{Lectures on dimers},
+in: Statistical Mechanics, IAS/Park City Math.\ Ser.\ \textbf{16}, Amer.\ Math.\ Soc., 2009, 191--230. \url{https://doi.org/10.1090/pcms/016/04}
+
+\bibitem{Pin04}
+H.~Pinson,
+\emph{Rotational invariance and discrete analyticity in the 2d dimer model},
+Comm.\ Math.\ Phys.\ \textbf{245} (2004), 355--382. \url{https://doi.org/10.1007/s00220-003-1021-3}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
